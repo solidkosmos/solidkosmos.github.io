@@ -589,8 +589,12 @@ yourself.</li>
 (its USB JTAG cable) to the server computer. Close the Vivado Hardware
 Manager (<code>hw_server</code>): only one program can use a JTAG cable
 at a time. Start the SK-RAFT server: type <code>sk-raft</code> in a
-terminal, on Windows or on Linux. Keep the server running while you use
-it. If the server does not see the board, refer to the troubleshooting
+terminal, on Windows or on Linux. To run the standard examples, start
+the server without a flag, <code>sk-raft</code>. To run the educational
+notebooks (refer to <a href="#jupyter-notebooks">Jupyter notebooks</a>),
+start it with the Jupyter flag, <code>sk-raft -mode=jupyter</code>: the
+server also starts JupyterLab. Keep the server running while you use it.
+If the server does not see the board, refer to the troubleshooting
 chapter of the SK-RAFT Server User Manual.</p></li>
 <li><p>Open a terminal with the <code>skraft</code> Python client. The
 client is not on PyPI.</p>
@@ -711,10 +715,7 @@ ECC</td>
 <code>get_started\install_jupyter.bat</code> (Windows) or
 <code>sh get_started/install_jupyter.sh</code> (Linux). Then start the
 server in Jupyter mode, <code>sk-raft -mode=jupyter</code>, which also
-starts JupyterLab. Server 1.0.3 does not have the Jupyter mode: with
-this server, start the server with <code>sk-raft</code>, and type
-<code>python -m jupyter lab jupyter_lab</code> in the terminal of
-<code>open_terminal</code>. Refer to the <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/README.md">README
+starts JupyterLab. Refer to the <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/README.md">README
 of <code>jupyter_lab</code></a>.</p>
 <h2 id="application-examples">Application examples</h2>
 <p>Each folder in <a href="https://github.com/solidkosmos/sk-raft-client/tree/main/application_examples"><code>application_examples</code></a>
