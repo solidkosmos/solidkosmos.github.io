@@ -496,7 +496,8 @@ The effect above comes from the measurements of example 6.</li>
 <p>The getting-started examples are in the <a href="https://github.com/solidkosmos/sk-raft-client/tree/main/get_started"><code>get_started</code></a>
 folder of the sk-raft-client repository. Each example has a README with
 its design, the calls that it uses and the steps to run it, and a
-<code>src/main.py</code> script.</p>
+<code>src/main.py</code> script. Examples 1 to 6 also have a notebook
+for JupyterLab, <code>NOTEBOOK.ipynb</code>.</p>
 <h2 id="examples">Examples</h2>
 <table>
 <thead>
@@ -632,6 +633,18 @@ only the target board. Then run the script:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> get_started/example1/src</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> main.py</span></code></pre></div></li>
 </ol>
+<p>To run an example in JupyterLab, install JupyterLab into
+<code>.venv</code> one time with
+<code>get_started\install_jupyter.bat</code> (Windows) or
+<code>sh get_started/install_jupyter.sh</code> (Linux). Then start the
+server in Jupyter mode, <code>sk-raft -mode=jupyter</code>, which also
+starts JupyterLab, and open
+<code>get_started/exampleN/NOTEBOOK.ipynb</code>. Server 1.0.3 does not
+have the Jupyter mode: with this server, type <code>jupyter lab</code>
+in the terminal of <code>open_terminal</code>. A notebook attaches to
+the board of <code>SERIAL_NUMBER</code>, not to the first board. Refer
+to <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/get_started/README.md#run-an-example-in-jupyterlab">Run
+an example in JupyterLab</a>.</p>
 <p>Each example programs the FPGA at the start, so you can run the
 examples in any order. For other boards, the build of the designs and
 the full instructions, refer to the <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/get_started/README.md"><code>get_started</code>
