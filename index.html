@@ -126,6 +126,8 @@ started examples</a>
 <li><a href="#examples" id="toc-examples">Examples</a></li>
 <li><a href="#requirements" id="toc-requirements">Requirements</a></li>
 <li><a href="#run-your-first-example" id="toc-run-your-first-example">Run your first example</a></li>
+<li><a href="#jupyter-notebooks" id="toc-jupyter-notebooks">Jupyter
+notebooks</a></li>
 <li><a href="#application-examples" id="toc-application-examples">Application examples</a></li>
 <li><a href="#real-campaigns" id="toc-real-campaigns">Real
 campaigns</a></li>
@@ -196,8 +198,8 @@ the reasons for them.</td>
 </tr>
 <tr>
 <td><a href="#GET_STARTED_EXAMPLES-index">Get started examples</a></td>
-<td>Install the client, start the server and run the first
-examples.</td>
+<td>Install the client, start the server and run the first examples and
+the Jupyter notebooks.</td>
 </tr>
 <tr>
 <td><a href="#GET_STARTED_EXAMPLES-cheatsheet">Cheat sheet</a></td>
@@ -496,8 +498,7 @@ The effect above comes from the measurements of example 6.</li>
 <p>The getting-started examples are in the <a href="https://github.com/solidkosmos/sk-raft-client/tree/main/get_started"><code>get_started</code></a>
 folder of the sk-raft-client repository. Each example has a README with
 its design, the calls that it uses and the steps to run it, and a
-<code>src/main.py</code> script. Examples 1 to 6 also have a notebook
-for JupyterLab, <code>NOTEBOOK.ipynb</code>.</p>
+<code>src/main.py</code> script.</p>
 <h2 id="examples">Examples</h2>
 <table>
 <thead>
@@ -633,22 +634,88 @@ only the target board. Then run the script:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> get_started/example1/src</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> main.py</span></code></pre></div></li>
 </ol>
-<p>To run an example in JupyterLab, install JupyterLab into
-<code>.venv</code> one time with
-<code>get_started\install_jupyter.bat</code> (Windows) or
-<code>sh get_started/install_jupyter.sh</code> (Linux). Then start the
-server in Jupyter mode, <code>sk-raft -mode=jupyter</code>, which also
-starts JupyterLab, and open
-<code>get_started/exampleN/NOTEBOOK.ipynb</code>. Server 1.0.3 does not
-have the Jupyter mode: with this server, type <code>jupyter lab</code>
-in the terminal of <code>open_terminal</code>. A notebook attaches to
-the board of <code>SERIAL_NUMBER</code>, not to the first board. Refer
-to <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/get_started/README.md#run-an-example-in-jupyterlab">Run
-an example in JupyterLab</a>.</p>
 <p>Each example programs the FPGA at the start, so you can run the
 examples in any order. For other boards, the build of the designs and
 the full instructions, refer to the <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/get_started/README.md"><code>get_started</code>
 README</a>.</p>
+<h2 id="jupyter-notebooks">Jupyter notebooks</h2>
+<p>The notebooks in the <a href="https://github.com/solidkosmos/sk-raft-client/tree/main/jupyter_lab"><code>jupyter_lab</code></a>
+folder of the sk-raft-client repository teach SK-RAFT step by step. Each
+notebook has its own code, explains each SK-RAFT call, and uses one of
+the prebuilt designs of the examples. Start with
+<code>00_start_here</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Notebook</th>
+<th>Subject</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/00_start_here.ipynb"><code>00_start_here</code></a></td>
+<td>Set up and connect</td>
+<td>None</td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/01_configuration_memory.ipynb"><code>01_configuration_memory</code></a></td>
+<td>The configuration memory: frames, readback and the location of a
+bit</td>
+<td><code>targeted_top</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/02_cram_injection.ipynb"><code>02_cram_injection</code></a></td>
+<td>Inject faults into the configuration memory</td>
+<td><code>targeted_top</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/03_bscan_io.ipynb"><code>03_bscan_io</code></a></td>
+<td>Write inputs and read outputs through JTAG (BSCAN)</td>
+<td><code>bscan_adder_top</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/04_campaign_simplex_vs_tmr.ipynb"><code>04_campaign_simplex_vs_tmr</code></a></td>
+<td>A fault-injection campaign: a simplex adder against a TMR adder</td>
+<td><code>bscan_adder_top</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/05_application_memory.ipynb"><code>05_application_memory</code></a></td>
+<td>Inject faults into flip-flops, LUTRAM and RTL components</td>
+<td><code>ff_lut_top</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/06_bram_and_ecc.ipynb"><code>06_bram_and_ecc</code></a></td>
+<td>Inject faults into block RAM content, and correct them with an
+ECC</td>
+<td><code>brams_top</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/07_bram_hold_register.ipynb"><code>07_bram_hold_register</code></a></td>
+<td>Why a BRAM output needs a hold register</td>
+<td><code>bram_readback_writeback_top</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/08_readback_scrubbing.ipynb"><code>08_readback_scrubbing</code></a></td>
+<td>Find and correct upsets with readback scrubbing</td>
+<td><code>targeted_top</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/09_xadc_sensors.ipynb"><code>09_xadc_sensors</code></a></td>
+<td>Read the temperature and the supply voltages of the FPGA</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>Install JupyterLab into <code>.venv</code> one time with
+<code>get_started\install_jupyter.bat</code> (Windows) or
+<code>sh get_started/install_jupyter.sh</code> (Linux). Then start the
+server in Jupyter mode, <code>sk-raft -mode=jupyter</code>, which also
+starts JupyterLab. Server 1.0.3 does not have the Jupyter mode: with
+this server, start the server with <code>sk-raft</code>, and type
+<code>python -m jupyter lab jupyter_lab</code> in the terminal of
+<code>open_terminal</code>. Refer to the <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/README.md">README
+of <code>jupyter_lab</code></a>.</p>
 <h2 id="application-examples">Application examples</h2>
 <p>Each folder in <a href="https://github.com/solidkosmos/sk-raft-client/tree/main/application_examples"><code>application_examples</code></a>
 of the sk-raft-client repository shows one use case of SK-RAFT. Its
