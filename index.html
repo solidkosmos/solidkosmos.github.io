@@ -623,18 +623,21 @@ Windows user, and it does not need administrator rights:</p>
 cannot change it. Then use Command Prompt, or use the Python of the
 virtual environment without activation:
 <code>.venv\Scripts\python -m pip install sk-raft-client\api\python</code>.</p></li>
-<li><p>Extract the prebuilt design files:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sk-raft-client/get_started/hw/design_examples</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./unzip_designs.sh</span>        <span class="co"># unzip_designs.bat on Windows</span></span></code></pre></div></li>
+<li><p>Start each of the next steps in the root folder of the examples:
+the folder where the terminal of <code>open_terminal</code> starts, or
+<code>sk-raft-client</code> in a clone (<code>cd sk-raft-client</code>).
+Extract the prebuilt design files:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> get_started/hw/design_examples</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./unzip_designs.sh</span>        <span class="co"># unzip_designs.bat on Windows</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../../..</span></code></pre></div></li>
 <li><p>Check that the server sees your board:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sk-raft-client/get_started</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> list_devices.py</span></code></pre></div></li>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> get_started/list_devices.py</span></code></pre></div></li>
 <li><p>Set <code>BOARD</code> at the top of
-<code>example1/src/main.py</code>, and <code>SK_RAFT_SERVER_IP</code> if
-the server runs on another computer. The script attaches to the first
-board that the server lists, so connect only the target board. Then run
-the script:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> example1/src</span>
+<code>get_started/example1/src/main.py</code>, and
+<code>SK_RAFT_SERVER_IP</code> if the server runs on another computer.
+The script attaches to the first board that the server lists, so connect
+only the target board. Then run the script:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> get_started/example1/src</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> main.py</span></code></pre></div></li>
 </ol>
 <p>Each example programs the FPGA at the start, so you can run the
@@ -879,11 +882,15 @@ frames</h3>
 with the FAR of a real frame. Refer to <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/application_examples/readback_scrubbing/README.md"><code>readback_scrubbing</code></a>.</p>
 <h3 id="write-a-frame-back-correct-one-frame">Write a frame back
 (correct one frame)</h3>
-<div class="sourceCode" id="cb24"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>golden <span class="op">=</span> {}</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> dev.readback(ReadbackOption.READBACK):</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    golden.setdefault(f.far, f)  <span class="co"># keep the first frame of each FAR, not the dummy frame</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>...</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>dev.write_frame(golden[far])     <span class="co"># restore one frame from the golden copy</span></span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>frames <span class="op">=</span> dev.readback(ReadbackOption.READBACK)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>golden <span class="op">=</span> {}</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, f <span class="kw">in</span> <span class="bu">enumerate</span>(frames):</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Skip the dummy frames: the first, the last, and a frame with the FAR of the frame before it.</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="kw">in</span> (<span class="dv">0</span>, <span class="bu">len</span>(frames) <span class="op">-</span> <span class="dv">1</span>) <span class="kw">or</span> (i <span class="op">&gt;=</span> <span class="dv">2</span> <span class="kw">and</span> f.far <span class="op">==</span> frames[i <span class="op">-</span> <span class="dv">1</span>].far):</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    golden[f.far] <span class="op">=</span> f</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>dev.write_frame(golden[far])     <span class="co"># restore one frame from the golden copy</span></span></code></pre></div>
 <h3 id="scrub-the-cram-from-the-script">Scrub the CRAM from the
 script</h3>
 <div class="sourceCode" id="cb25"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> skraft <span class="im">import</span> ReadbackOption</span>
@@ -1045,17 +1052,19 @@ device. Empty if it is not known.</li>
 </ul>
 <p><a id="skraft.skraft_fpga.FpgaDevice.__exit__"></a></p>
 <h4 id="__exit__">__exit__</h4>
-<div class="sourceCode" id="cb33"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">__exit__</span>(<span class="op">*</span>exc_info) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">__exit__</span>(exc_type, exc, tb) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div>
 <p>Leave the context manager and release the device.</p>
+<p>If the block raised an error, a failed release (for example after the
+server stopped) does not replace that error.</p>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>*exc_info</code> - Details of any exception raised inside the
-block. They are not used.</li>
+<li><code>exc_type</code>, <code>exc</code>, <code>tb</code> - Details
+of any exception raised inside the block.</li>
 </ul>
 <p><strong>Raises</strong>:</p>
 <ul>
 <li><code>ConnectionFailedError</code> - If the server could not release
-the device.</li>
+the device, and the block did not raise an error.</li>
 </ul>
 <p><a id="skraft.skraft_fpga.FpgaDevice.release"></a></p>
 <h4 id="release">release</h4>
@@ -1101,8 +1110,9 @@ automatically when the block ends.</p>
 <span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>            tls_cert: Optional[<span class="bu">str</span>] <span class="op">=</span> <span class="va">None</span>,</span>
 <span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>            tls_key: Optional[<span class="bu">str</span>] <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> <span class="st">&quot;SkraftFpga&quot;</span></span></code></pre></div>
 <p>Create a client and open a connection to the server.</p>
-<p>After connecting, the server version is checked and a warning is
-printed if it does not match the version this client expects.</p>
+<p>After connecting, the client prints its version and the version of
+the server. It prints a warning if their major or minor versions differ
+(X.Y of X.Y.Z).</p>
 <p>The connection uses TLS when any of the TLS files is given. This is
 needed when the server is started with -tls-cert and -tls-key.</p>
 <p><strong>Arguments</strong>:</p>
@@ -1657,8 +1667,9 @@ dev.inject_random(TargetMemory.ESSENTIAL_CRAM)</p>
 <div class="sourceCode" id="cb68"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> inject_random(</span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>    target: TargetMemory,</span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>    pblock: Optional[<span class="bu">str</span>] <span class="op">=</span> <span class="va">None</span>,</span>
-<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    exclude_pblock: Optional[Iterable[<span class="bu">str</span>]] <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> FpgaRandomInjectionReport</span></code></pre></div>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    exclude_pblock: Optional[Iterable[<span class="bu">str</span>]] <span class="op">=</span> <span class="va">None</span>,</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>    component: Optional[<span class="bu">str</span>] <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> FpgaRandomInjectionReport</span></code></pre></div>
 <p>Inject a single upset at a random location.</p>
 <p>To repeat the same locations, set the seed with configure_seed. Uses
 the FpgaRandomBitFlip RPC. With exclude_pblock, it also uses the
@@ -1674,6 +1685,11 @@ that pblock.</li>
 names of pblocks from the constraints (XDC) file, for example a set. If
 given, the upset is not injected into the bits of these pblocks. The
 exclusion applies to this call only.</li>
+<li><code>component</code> <em>Optional[str]</em> - A component of the
+design hierarchy, as in the net paths of the logic location (LL) file,
+for example “top_component/sub_component”. If given, the upset is
+injected into a flip-flop of that component. The component must be one
+or more whole levels of the path. Use it with TargetMemory.FF only.</li>
 </ul>
 <p><strong>Returns</strong>:</p>
 <ul>
@@ -1691,7 +1707,8 @@ target or the pblocks has not been uploaded.</li>
 <li><code>FrameAddressError</code> - If the server could not exclude the
 pblocks, or could not include them again.</li>
 <li><code>ConnectionFailedError</code> - If the server could not inject
-the upset.</li>
+the upset, for example because component is given with a target other
+than TargetMemory.FF, or the component has no flip-flops.</li>
 </ul>
 <p><strong>Examples</strong>:</p>
 <blockquote>
@@ -1699,7 +1716,9 @@ the upset.</li>
 <blockquote>
 <p>dev.inject_random(TargetMemory.FF, exclude_pblock={“pb_sr”})
 dev.inject_random( … TargetMemory.FF, … exclude_pblock={“pb_sr”,
-“pb_sr2”, “pb_sr3”}, … )</p>
+“pb_sr2”, “pb_sr3”}, … ) report = dev.inject_random( … TargetMemory.FF,
+component=“top_component/sub_component”, … ) report.net_name
+‘top_component/sub_component/count_reg[3]’</p>
 </blockquote>
 </blockquote>
 </blockquote>
@@ -3031,7 +3050,7 @@ alarms.</p>
 <code>SkraftFpga.attach</code> returns.</p>
 <p><a id="skraft.skraft_fpga.FpgaDevice.xadc"></a></p>
 <h4 id="xadc">xadc</h4>
-<div class="sourceCode" id="cb176"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb176-1"><a href="#cb176-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> xadc(sensor: XadcSensorSelector <span class="op">|</span> <span class="bu">int</span>) <span class="op">-&gt;</span> XadcSensor</span></code></pre></div>
+<div class="sourceCode" id="cb176"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb176-1"><a href="#cb176-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> xadc(sensor: XadcSensorSelector <span class="op">|</span> <span class="bu">int</span>, <span class="op">/</span>) <span class="op">-&gt;</span> XadcSensor</span></code></pre></div>
 <p>Read an XADC sensor of the device.</p>
 <p>The sensor is given either by a selector of the library, for example
 VCCINT or TEMPERATURE, or by the DRP address of its status register. The
@@ -3068,7 +3087,7 @@ dev.xadc(0x01).value # V, VCCINT by DRP address</p>
 </blockquote>
 <p><a id="skraft.skraft_fpga.FpgaDevice.xadc_alarm"></a></p>
 <h4 id="xadc_alarm">xadc_alarm</h4>
-<div class="sourceCode" id="cb177"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb177-1"><a href="#cb177-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> xadc_alarm(alarm: XadcAlarmSelector <span class="op">|</span> <span class="bu">int</span>) <span class="op">-&gt;</span> XadcAlarm</span></code></pre></div>
+<div class="sourceCode" id="cb177"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb177-1"><a href="#cb177-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> xadc_alarm(alarm: XadcAlarmSelector <span class="op">|</span> <span class="bu">int</span>, <span class="op">/</span>) <span class="op">-&gt;</span> XadcAlarm</span></code></pre></div>
 <p>Read an XADC alarm threshold of the device.</p>
 <p>The threshold is given either by a selector of the library, for
 example TEMPERATURE_UPPER or VCCINT_LOWER, or by the DRP address of its
