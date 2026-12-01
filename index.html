@@ -606,15 +606,15 @@ double-click <code>get_started\open_terminal.bat</code>. On Linux, run
 examples. The terminal opens in the root folder of the examples, with
 <code>.venv</code> active.</p></li>
 <li><p>If you use a clone of the repository, install the client one time
-with the scripts in <code>get_started</code>. They make
-<code>.venv</code> in the root folder of the repository and install the
-client from <code>api/python</code> into it. They need Python 3.9 or a
-later version and internet access.</p>
+with <code>create_environment</code>, in the root folder of the
+repository. It makes <code>.venv</code> in the root folder of the
+repository and installs the client from <code>api/python</code> into it.
+It needs Python 3.9 or a later version and internet access.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/solidkosmos/sk-raft-client.git</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sk-raft-client</span></code></pre></div>
-<p>On Windows, double-click <code>get_started\install_client.bat</code>.
-On Linux, run <code>sh get_started/install_client.sh</code>. On Ubuntu
-and Debian, the script needs the <code>python3-venv</code> package
+<p>On Windows, double-click <code>create_environment.bat</code>. On
+Linux, run <code>sh create_environment.sh</code>. On Ubuntu and Debian,
+the script needs the <code>python3-venv</code> package
 (<code>sudo apt install python3-venv</code>). Then open a terminal with
 <code>open_terminal</code>, as above. If <code>.venv</code> does not
 exist, <code>open_terminal</code> installs the client first.</p></li>
@@ -712,10 +712,11 @@ ECC</td>
 </tbody>
 </table>
 <p>Install JupyterLab into <code>.venv</code> one time with
-<code>get_started\install_jupyter.bat</code> (Windows) or
-<code>sh get_started/install_jupyter.sh</code> (Linux). Then start the
-server in Jupyter mode, <code>sk-raft -mode=jupyter</code>, which also
-starts JupyterLab. Refer to the <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/README.md">README
+<code>install_jupyter.bat</code> (Windows) or
+<code>sh install_jupyter.sh</code> (Linux), in the root folder of the
+examples. Then start the server in Jupyter mode,
+<code>sk-raft -mode=jupyter</code>, which also starts JupyterLab. Refer
+to the <a href="https://github.com/solidkosmos/sk-raft-client/blob/main/jupyter_lab/README.md">README
 of <code>jupyter_lab</code></a>.</p>
 <h2 id="application-examples">Application examples</h2>
 <p>Each folder in <a href="https://github.com/solidkosmos/sk-raft-client/tree/main/application_examples"><code>application_examples</code></a>
